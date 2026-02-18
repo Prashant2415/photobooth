@@ -7,43 +7,51 @@ body {
 }
 
 .booth-container {
-  padding: 30px;
+  padding: 20px;
+  max-width: 100%;
 }
 
 h1 {
   margin-bottom: 20px;
+  font-size: 24px;
 }
 
 .camera-section {
   position: relative;
-  display: inline-block;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .webcam {
+  width: 90vw;              /* Responsive width */
+  max-width: 400px;         /* Desktop limit */
+  height: auto;
   border-radius: 20px;
   box-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
 }
 
 .countdown {
   position: absolute;
-  top: 40%;
-  left: 45%;
-  font-size: 80px;
+  font-size: 15vw;          /* Scales with screen */
   font-weight: bold;
   color: #ff4757;
 }
 
 .controls {
   margin-top: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
 }
 
 button {
   padding: 10px 20px;
-  margin: 10px;
   border: none;
   border-radius: 25px;
   cursor: pointer;
-  font-size: 16px;
+  font-size: 14px;
   background: #ff4757;
   color: white;
   transition: 0.3s ease;
@@ -56,7 +64,6 @@ button:hover {
 select {
   padding: 10px;
   border-radius: 20px;
-  margin-left: 10px;
 }
 
 .strip-section {
@@ -66,7 +73,8 @@ select {
 .photo-strip {
   background: white;
   padding: 10px;
-  width: 420px;
+  width: 90vw;              /* Responsive strip */
+  max-width: 420px;
   margin: auto;
   border-radius: 20px;
 }
@@ -79,4 +87,22 @@ select {
 
 .strip-buttons {
   margin-top: 15px;
+}
+
+/* -------------------- */
+/* 📱 Mobile Specific   */
+/* -------------------- */
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 20px;
+  }
+
+  button {
+    width: 100%;
+  }
+
+  .controls {
+    flex-direction: column;
+  }
 }
